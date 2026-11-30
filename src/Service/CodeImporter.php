@@ -137,13 +137,7 @@ class CodeImporter
             "/SnomedCT_SpanishRelease-es_PRODUCTION_(\\d{8})[0-9a-zA-Z]{8}.zip/",
         ];
 
-        foreach ($rf2Patterns as $pattern) {
-            if (preg_match($pattern, $fileName)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($rf2Patterns, fn(string $pattern): bool => preg_match($pattern, $fileName) === 1);
     }
 
     /**
