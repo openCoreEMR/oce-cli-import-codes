@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.10.0](https://github.com/openCoreEMR/oce-cli-import-codes/compare/0.9.4...0.10.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **php:** the tool no longer installs or runs on PHP 8.2 or 8.3.
+
+### Code Refactoring
+
+* apply rector PHP 8.4 set ([c177a7e](https://github.com/openCoreEMR/oce-cli-import-codes/commit/c177a7e9fb51bb41329f5306a1548159f439dbe5))
+
+
+### Build System
+
+* **php:** raise the PHP floor from 8.2 to 8.4 ([07a9186](https://github.com/openCoreEMR/oce-cli-import-codes/commit/07a91861d47247b87b7d013d7b8b4c546db5f217))
+
 ## [0.9.4](https://github.com/openCoreEMR/oce-cli-import-codes/compare/0.9.3...0.9.4) (2026-10-23)
 
 
