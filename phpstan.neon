@@ -5,7 +5,7 @@ parameters:
         - bin
 
     # PHP version
-    phpVersion: 80200
+    phpVersion: 80400
 
     # Ignore errors in vendor
     excludePaths:
