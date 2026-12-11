@@ -98,6 +98,8 @@ class MetadataDetectorTest extends TestCase
         return [
             'icd10 cm order' => ['icd10cm_order_2024.txt.zip', 'ICD10'],
             'icd10 uppercase' => ['ICD10_2024.zip', 'ICD10'],
+            'cms icd10 cm order' => ['2027-code-descriptions-in-tabular-order.zip', 'ICD10'],
+            'cms icd10 pcs codes' => ['zip-file-3-2027-icd-10-pcs-codes-file.zip', 'ICD10'],
             'icd9 codes' => ['icd9cm_order_2024.zip', 'ICD9'],
             'icd9 uppercase' => ['ICD9_codes.zip', 'ICD9'],
         ];
@@ -202,6 +204,23 @@ class MetadataDetectorTest extends TestCase
             $this->assertEquals('CQM_VALUESET', $metadata['code_type']);
             $this->assertEquals('Standard', $metadata['version']);
             $this->assertEquals('2024-06-15', $metadata['revision_date']);
+        } finally {
+            unlink($tempFile);
+        }
+    }
+
+    #[Test]
+    public function detectFromFileParsesCmsIcd10CmNameWhenUnsupportedIsAllowed(): void
+    {
+        $tempFile = sys_get_temp_dir() . '/2027-code-descriptions-in-tabular-order.zip';
+        file_put_contents($tempFile, 'test content');
+
+        try {
+            $metadata = $this->detector->detectFromFile($tempFile, 'ICD10', true);
+
+            $this->assertTrue($metadata['supported']);
+            $this->assertEquals('ICD10 CM', $metadata['version']);
+            $this->assertEquals('2026-10-01', $metadata['revision_date']);
         } finally {
             unlink($tempFile);
         }
