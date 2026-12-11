@@ -192,6 +192,8 @@ class MetadataDetector
             '/Zip File \d+ (\d{4}) ICD-10-PCS/i' => 'ICD10 PCS',
             // zip-file-3-2026-icd-10-pcs-codes-file.zip -> year 2026, effective 2025-10-01
             '/zip-file-\d+-(\d{4})-icd-10-pcs/i' => 'ICD10 PCS',
+            // 2027-code-descriptions-in-tabular-order.zip -> year 2027, effective 2026-10-01
+            '/^(\d{4})-code-descriptions-in-tabular-order/i' => 'ICD10 CM',
             // icd9cm_order_*.zip patterns
             '/icd9cm.*(\d{4})/' => 'ICD9 CM',
             '/ICD-9-CM-v(\d+)/' => 'ICD9 CM',
@@ -257,7 +259,9 @@ class MetadataDetector
         if (preg_match("/e[p,c]_.*_cms_.*\.xml\.zip/", $fileName)) {
             return 'CQM_VALUESET';
         }
-        if (preg_match("/icd10/i", $fileName)) {
+        // CMS's own names: 2027-code-descriptions-in-tabular-order.zip (CM),
+        // zip-file-3-2027-icd-10-pcs-codes-file.zip (PCS)
+        if (preg_match('/icd-?10|code-descriptions-in-tabular-order/i', $fileName)) {
             return 'ICD10';
         }
         if (preg_match("/icd9/i", $fileName)) {
@@ -288,7 +292,7 @@ class MetadataDetector
             'SNOMED_RF2' => ['SnomedCT_InternationalRF2_PRODUCTION_*.zip', 'SnomedCT_USEditionRF2_PRODUCTION_*.zip'],
             'CQM_VALUESET' => ['ep_*_cms_YYYYMMDD.xml.zip', 'ec_*_cms_YYYYMMDD.xml.zip'],
             'ICD9' => ['*icd9*.zip'],
-            'ICD10' => ['*icd10*.zip'],
+            'ICD10' => ['*icd10*.zip', '*icd-10*.zip', '*-code-descriptions-in-tabular-order.zip'],
         ];
     }
 }
