@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/openCoreEMR/oce-cli-import-codes/compare/0.10.0...0.10.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **detector:** recognize CMS's own ICD-10 file names ([b1de546](https://github.com/openCoreEMR/oce-cli-import-codes/commit/b1de5469df1d233335eed779a08fd7be3c941456))
+
 ## [0.10.0](https://github.com/openCoreEMR/oce-cli-import-codes/compare/0.9.4...0.10.0) (2026-11-30)
 
 
