@@ -6,6 +6,8 @@ on:
 
 jobs:
   build-phar:
+    permissions:
+      contents: write
     uses: ./.github/workflows/build-phar.yml
     with:
       tag_name: ${{ github.event.release.tag_name }}
